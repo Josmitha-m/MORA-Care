@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-surface font-sans text-text antialiased;
+  }
+
+  html.dark-theme body {
+    @apply bg-slate-950 text-slate-100;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-blue-200 ring-offset-2;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+}
+
+html.dark-theme .card-base,
+html.dark-theme .glass-card {
+  @apply border-slate-700 bg-slate-900 text-slate-100 shadow-none;
+}
+
+html.dark-theme .btn-secondary {
+  @apply border-slate-600 bg-slate-800 text-slate-100 hover:bg-slate-700;
+}
+
+html.dark-theme .input-base {
+  @apply border-slate-600 bg-slate-800 text-slate-100 placeholder:text-slate-400;
+}
+
+html.dark-theme .bg-white {
+  @apply bg-slate-900 text-slate-100;
+}
+
+html.dark-theme .text-slate-900 {
+  @apply text-slate-100;
+}
+
+html.dark-theme .text-slate-700,
+html.dark-theme .text-slate-600,
+html.dark-theme .text-slate-500 {
+  @apply text-slate-300;
+}
+
+html.dark-theme .border-border {
+  @apply border-slate-700;
+}
+
+@layer components {
+  .container-base {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-14 md:py-20;
+  }
+
+  .card-base {
+    @apply rounded-2xl border border-border bg-white p-6 shadow-soft;
+  }
+
+  .glass-card {
+    @apply rounded-2xl border border-white/40 bg-white/30 shadow-soft backdrop-blur-xl;
+  }
+
+  .btn-primary {
+    @apply rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5;
+  }
+
+  .btn-secondary {
+    @apply rounded-xl border border-border bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50;
+  }
+
+  .input-base {
+    @apply w-full rounded-xl border border-border bg-white px-4 py-2.5 text-sm text-slate-700 outline-none placeholder:text-slate-400;
+  }
+
+  .shimmer {
+    @apply relative overflow-hidden bg-slate-100;
+  }
+
+  .shimmer::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/70 to-transparent;
+    animation: shimmer 1.5s infinite;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
